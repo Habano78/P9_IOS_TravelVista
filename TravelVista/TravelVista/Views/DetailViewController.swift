@@ -7,18 +7,21 @@
 
 import UIKit
 import MapKit
+import SwiftUI
 
 class DetailViewController: UIViewController, MKMapViewDelegate {
-    @IBOutlet weak var countryNameLabel: UILabel!
-    @IBOutlet weak var capitalNameLabel: UILabel!
     @IBOutlet weak var descriptionTextView: UITextView!
     @IBOutlet weak var mapView: MKMapView!
     @IBOutlet weak var mapButton: UIButton!
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var embedMapView: UIView!
-    @IBOutlet weak var titleView: UIView!
     @IBOutlet weak var rateView: UIView!
     
+     /*// 1. lignes supp après les avoir enlevés du StoryBoard
+      @IBOutlet weak var countryNameLabel: UILabel!
+      @IBOutlet weak var capitalNameLabel: UILabel!
+      @IBOutlet weak var titleView: UIView! */
+        
     var country: Country?
     
     override func viewDidLoad() {
@@ -26,16 +29,39 @@ class DetailViewController: UIViewController, MKMapViewDelegate {
         
         self.setCustomDesign()
 
-        if let country = self.country {
-            self.setUpData(country: country)
-        }
+            if let country = self.country {
+                        self.setUpData(country: country)
+                        // 2. Appelle à la nouvelle fonction pour configurer la vue SwiftUI
+                        self.setupSwiftUITitleView(for: country)
+                    }
     }
     
+        // 3. Ajout de la nouvelle fonction pour contenir la logique d'intégration
+            private func setupSwiftUITitleView(for country: Country) {
+                let titleSwiftUIView = CountryTitleView(countryName: country.name, capitalName: country.capital)
+                /// Crée le contrôleur qui va héberger notre vue SwiftUI
+                let hostingController = UIHostingController(rootView: titleSwiftUIView)
+                /// Intègre le hostingController dans la hiérarchie des view controllers
+                addChild(hostingController)
+                view.addSubview(hostingController.view)
+                hostingController.didMove(toParent: self)
+                /// Configure les contraintes Auto Layout pour positionner la vue
+                hostingController.view.translatesAutoresizingMaskIntoConstraints = false
+                NSLayoutConstraint.activate([
+                    /// Positionne la vue en haut, collée à la zone de sécurité
+                    hostingController.view.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+                    /// Étire la vue sur toute la largeur
+                    hostingController.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                    hostingController.view.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+                ])
+            }
     private func setUpData(country: Country) {
         self.title = country.name
         
+       /*Supprimés
         self.countryNameLabel.text = country.name
-        self.capitalNameLabel.text = country.capital
+        self.capitalNameLabel.text = country.capital*/
+            
         self.imageView.image = UIImage(named: country.pictureName )
         self.descriptionTextView.text = country.description
         

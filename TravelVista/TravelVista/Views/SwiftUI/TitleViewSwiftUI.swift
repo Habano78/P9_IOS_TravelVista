@@ -7,17 +7,17 @@
 
 import SwiftUI
 
-struct CountryTitleView: View {
+struct TitleViewSwiftUI: View {
         
         //MARK: Properties
         //La vue déclare les données dont elle a besoin pour travailler
         let countryName: String
-        let capitalName: String 
+        let capitalName: String
+        let rate: Int
         
         //MARK: Body
         var body: some View {
-                ZStack {
-                        Color.black.ignoresSafeArea()
+                HStack {
                         VStack(alignment: .center, spacing: 4) {
                                 Text(countryName)
                                         .font(.system(size: 28, weight: .bold))
@@ -26,10 +26,21 @@ struct CountryTitleView: View {
                                         .font(.system(size: 18, weight: .medium))
                                         .foregroundColor(.yellow)
                         }
+                        Spacer() ///poussr les étoiles vers la droite
+                        HStack { ///place les étoiles en ligne
+                                ForEach(0..<5){ index in
+                                        Image(systemName: index < rate ? "star.fill" : "star")
+                                                .foregroundColor(.orange)
+                                }
+                        }
                 }
+                .padding()
+                .background(Color(.systemBackground)) /// Fond blanc ou noir selon le mode
+                .cornerRadius(12)
+                .padding(.horizontal)
         }
 }
 
 #Preview {
-        CountryTitleView(countryName: "Cuba", capitalName: "La Havane")
+        TitleViewSwiftUI(countryName: "Cuba", capitalName: "La Havane", rate: 3)
 }

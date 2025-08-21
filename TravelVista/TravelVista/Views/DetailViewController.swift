@@ -17,9 +17,9 @@ class DetailViewController: UIViewController, MKMapViewDelegate {
         @IBOutlet weak var mapButton: UIButton!
         @IBOutlet weak var imageView: UIImageView!
         @IBOutlet weak var embedMapView: UIView!
+        @IBOutlet weak var mainStackView:  UIStackView!
         
         var country: Country?
-        
         
         //MARK: Methods
         override func viewDidLoad() {
@@ -28,7 +28,7 @@ class DetailViewController: UIViewController, MKMapViewDelegate {
                 
                 if let country = self.country {
                         self.setUpData(country: country)/// On utilise les données du pays pour remplir les éléments UIKit (image, texte, etc.).
-                        self.setupSwiftUITitleView(for: country)///Appel à notre fonc pour utiliser nos données pour créer et afficher notre nouvelle vue SwiftUI.
+                        self.setupSwiftUIView(for: country)///Appel à notre fonc pour utiliser nos données pour créer et afficher notre nouvelle vue SwiftUI.
                 }
         }
         
@@ -43,27 +43,21 @@ class DetailViewController: UIViewController, MKMapViewDelegate {
                                     long: self.country?.coordinates.longitude ?? 84.124008)
         }
         
-        // Ajout de la nouvelle fonction pour contenir la logique d'intégration
-        private func setupSwiftUITitleView(for country: Country) {
-                /// Instance de la vue SwiftUI
-                let titleSwiftUIView = TitleViewSwiftUI(countryName: country.name, capitalName: country.capital, rate: country.rate)
-                /// On l'enveloppe dans un UIHostingController. C'est le pont
-                let hostingController = UIHostingController(rootView: titleSwiftUIView)
-                // 3. On ajoute ce contrôleur (et sa vue) à notre écran UIKit, comme on le ferait avec n'importe quel autre composant UIKit.
-                addChild(hostingController)
-                view.addSubview(hostingController.view)
-                hostingController.didMove(toParent: self)
-                
-                hostingController.view.translatesAutoresizingMaskIntoConstraints = false
-                
-                NSLayoutConstraint.activate([ ///def des contraintes Auto Layout pour la vue
-                        hostingController.view.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-                        hostingController.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-                        hostingController.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-                        ///Contrainte pour le texte descriptif
-                        descriptionTextView.topAnchor.constraint(equalTo: hostingController.view.bottomAnchor, constant: 16)
-                                            ])
+        // Ajout de la nouvelle fonction pour contenir la logique d'intégration (Modifiée)
+        private func setupSwiftUIView(for country: Country) {
+            // On crée notre vue SwiftUI comme avant
+            let swiftUIView = TitleViewSwiftUI(countryName: country.name, capitalName: country.capital, rate: country.rate)
+            
+            // On l'enveloppe dans le hosting controller
+            let hostingController = UIHostingController(rootView: swiftUIView)
+            hostingController.view.backgroundColor = .clear
+            
+            // 3. LA MAGIE OPÈRE ICI :
+            // On insère la vue du hosting controller DANS la Stack View à l'index 1
+            // (c'est-à-dire en deuxième position, juste après l'image).
+            mainStackView.insertArrangedSubview(hostingController.view, at: 1)
         }
+        
         private func setCustomDesign() {
                 self.mapView.layer.cornerRadius = self.mapView.frame.size.width / 2
                 self.embedMapView.layer.cornerRadius = self.embedMapView.frame.size.width / 2
@@ -121,4 +115,22 @@ class DetailViewController: UIViewController, MKMapViewDelegate {
  }
  }
  
+ */
+
+/*
+ Supprimée de la fonction initiale
+        addChild(hostingController)
+        view.addSubview(hostingController.view)
+        hostingController.didMove(toParent: self)
+        
+        hostingController.view.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([ ///def des contraintes Auto Layout pour la vue
+                hostingController.view.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+                hostingController.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                hostingController.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+                ///Contrainte pour le texte descriptif
+                descriptionTextView.topAnchor.constraint(equalTo: hostingController.view.bottomAnchor, constant: 16)
+                                    ])
+}
  */

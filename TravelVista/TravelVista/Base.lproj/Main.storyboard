@@ -190,6 +190,7 @@
                         <outlet property="descriptionTextView" destination="Fi8-GU-Tzc" id="J5L-pe-GKy"/>
                         <outlet property="embedMapView" destination="sRM-fQ-OSa" id="06c-Ls-qXh"/>
                         <outlet property="imageView" destination="nFw-jC-nxh" id="QFL-e2-tw4"/>
+                        <outlet property="mainStackView" destination="kMe-uQ-5t4" id="QK9-YR-Iez"/>
                         <outlet property="mapButton" destination="VeJ-V9-GNf" id="3gC-9Q-iKz"/>
                         <outlet property="mapView" destination="7TR-oZ-w9T" id="QaF-CH-TBU"/>
                     </connections>

@@ -10,7 +10,6 @@ import SwiftUI
 struct TitleViewSwiftUI: View {
         
         //MARK: Properties
-        //La vue déclare les données dont elle a besoin pour travailler
         let countryName: String
         let capitalName: String
         let rate: Int
@@ -35,7 +34,7 @@ struct TitleViewSwiftUI: View {
                         }
                 }
                 .padding()
-                .background(Color(.systemBackground)) /// Fond blanc ou noir selon le mode
+                .background(Color(.systemBackground))
                 .cornerRadius(12)
                 .padding(.horizontal)
         }

@@ -45,16 +45,14 @@ class DetailViewController: UIViewController, MKMapViewDelegate {
         
         // Ajout de la nouvelle fonction pour contenir la logique d'intégration (Modifiée)
         private func setupSwiftUIView(for country: Country) {
-            // On crée notre vue SwiftUI comme avant
+            // Déclaration de la SwiftUI vue
             let swiftUIView = TitleViewSwiftUI(countryName: country.name, capitalName: country.capital, rate: country.rate)
             
-            // On l'enveloppe dans le hosting controller
+            // enveloppée dans le hosting controller
             let hostingController = UIHostingController(rootView: swiftUIView)
             hostingController.view.backgroundColor = .clear
             
-            // 3. LA MAGIE OPÈRE ICI :
-            // On insère la vue du hosting controller DANS la Stack View à l'index 1
-            // (c'est-à-dire en deuxième position, juste après l'image).
+            // ici on insère la vue du hosting controller DANS la Stack View à l'index 1, juste après l'image).
             mainStackView.insertArrangedSubview(hostingController.view, at: 1)
         }
         
@@ -74,7 +72,6 @@ class DetailViewController: UIViewController, MKMapViewDelegate {
                 self.mapView.setRegion(region, animated: true)
                 self.mapView.delegate = self
         }
-        
         
         
         // Cette fonction est appelée lorsque la carte est cliquée

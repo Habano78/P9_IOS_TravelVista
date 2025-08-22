@@ -13,20 +13,21 @@
         <!--List View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ListViewController" customModule="TravelVista" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                <viewController id="DetailVC-ID" customClass="ListViewController" customModule="TravelVista" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="DetailView-ID">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="kV7-91-AtI">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="kV7-91-AtI">
                                 <rect key="frame" x="0.0" y="162" width="393" height="622"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="CustomCell" id="x0N-R8-V1l" customClass="CustomCell" customModule="TravelVista" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="50" width="393" height="59"/>
+                                        <rect key="frame" x="0.0" y="50" width="393" height="59.333332061767578"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="x0N-R8-V1l" id="bHS-0D-i27">
-                                            <rect key="frame" x="0.0" y="0.0" width="393" height="59"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="59.333332061767578"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="vietnam" translatesAutoresizingMaskIntoConstraints="NO" id="iHs-6J-9UW">
@@ -77,7 +78,7 @@
                                                     </constraints>
                                                 </imageView>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="5" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mrV-st-wKH">
-                                                    <rect key="frame" x="311" y="19" width="22" height="21"/>
+                                                    <rect key="frame" x="311" y="19" width="22" height="21.333333333333329"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" constant="22" id="ySF-Et-bY7"/>
                                                     </constraints>
@@ -104,20 +105,13 @@
                                             <outlet property="countryImageView" destination="iHs-6J-9UW" id="9ae-RH-Qp0"/>
                                             <outlet property="countryNameLabel" destination="qMe-lV-PNW" id="WI5-OW-Yqc"/>
                                             <outlet property="rateLabel" destination="mrV-st-wKH" id="eTW-cf-jmD"/>
-                                            <segue destination="0Db-d4-uNW" kind="show" id="ASb-0C-3ve"/>
                                         </connections>
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
                         </subviews>
-                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <viewLayoutGuide key="safeArea" id="DetailSafeArea-ID"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="kV7-91-AtI" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="CeN-9x-zKO"/>
-                            <constraint firstItem="kV7-91-AtI" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" id="PVD-H2-jMF"/>
-                            <constraint firstItem="kV7-91-AtI" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="fJM-77-vRQ"/>
-                            <constraint firstItem="kV7-91-AtI" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="pAv-Xx-qq1"/>
-                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="VcK-BI-ev3"/>
                     <connections>
@@ -131,68 +125,93 @@
         <!--Detail View Controller-->
         <scene sceneID="HZV-6C-8oR">
             <objects>
-                <viewController id="0Db-d4-uNW" customClass="DetailViewController" customModule="TravelVista" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="P5q-il-YDl">
+                <viewController storyboardIdentifier="DetailViewController" id="BYZ-38-t0r" customClass="DetailViewController" customModule="TravelVista" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="kMe-uQ-5t4">
-                                <rect key="frame" x="0.0" y="162" width="393" height="440"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fdb-zF-7a9">
+                                <rect key="frame" x="0.0" y="162" width="393" height="622"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="vietnam" translatesAutoresizingMaskIntoConstraints="NO" id="nFw-jC-nxh">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="408"/>
-                                    </imageView>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sRM-fQ-OSa">
-                                        <rect key="frame" x="0.0" y="424" width="393" height="0.0"/>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="N5S-hX-A5f">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="815.33333333333337"/>
                                         <subviews>
-                                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7TR-oZ-w9T">
-                                                <rect key="frame" x="0.0" y="0.0" width="222" height="222"/>
-                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                <standardMapConfiguration key="preferredConfiguration"/>
-                                            </mapView>
-                                            <button opaque="NO" contentMode="scaleAspectFit" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="VeJ-V9-GNf">
-                                                <rect key="frame" x="0.0" y="0.0" width="222" height="222"/>
-                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="plain"/>
-                                                <connections>
-                                                    <action selector="showMap:" destination="0Db-d4-uNW" eventType="touchUpInside" id="OmT-Qy-hTm"/>
-                                                </connections>
-                                            </button>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="T6d-K2-c9I">
+                                                <rect key="frame" x="0.0" y="0.0" width="393" height="250"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="250" id="iY4-1K-qV2"/>
+                                                </constraints>
+                                            </imageView>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="NO" editable="NO" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="aPa-1r-Vl9">
+                                                <rect key="frame" x="0.0" y="266" width="393" height="183.33333333333337"/>
+                                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="150" id="U1w-bS-m4f"/>
+                                                </constraints>
+                                                <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                                <color key="textColor" systemColor="labelColor"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="f5a-A0-t3i">
+                                                <rect key="frame" x="0.0" y="465.33333333333337" width="393" height="350"/>
+                                                <subviews>
+                                                    <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" mapType="standard" translatesAutoresizingMaskIntoConstraints="NO" id="bL8-s3-14K">
+                                                        <rect key="frame" x="0.0" y="0.0" width="393" height="350"/>
+                                                    </mapView>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eQ1-eW-7aE">
+                                                        <rect key="frame" x="0.0" y="0.0" width="393" height="350"/>
+                                                        <state key="normal" title="Button"/>
+                                                        <buttonConfiguration key="configuration" style="plain"/>
+                                                        <connections>
+                                                            <action selector="showMap:" destination="BYZ-38-t0r" eventType="touchUpInside" id="z1y-h4-c6P"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstItem="bL8-s3-14K" firstAttribute="leading" secondItem="f5a-A0-t3i" secondAttribute="leading" id="64h-7X-L1T"/>
+                                                    <constraint firstAttribute="trailing" secondItem="bL8-s3-14K" secondAttribute="trailing" id="65b-rO-n1h"/>
+                                                    <constraint firstAttribute="height" constant="350" id="7N2-QY-54u"/>
+                                                    <constraint firstItem="eQ1-eW-7aE" firstAttribute="top" secondItem="f5a-A0-t3i" secondAttribute="top" id="J3y-T3-k5I"/>
+                                                    <constraint firstAttribute="bottom" secondItem="eQ1-eW-7aE" secondAttribute="bottom" id="O6C-2S-HqB"/>
+                                                    <constraint firstItem="eQ1-eW-7aE" firstAttribute="leading" secondItem="f5a-A0-t3i" secondAttribute="leading" id="dYc-9z-h9N"/>
+                                                    <constraint firstAttribute="bottom" secondItem="bL8-s3-14K" secondAttribute="bottom" id="f2B-5h-9xR"/>
+                                                    <constraint firstAttribute="trailing" secondItem="eQ1-eW-7aE" secondAttribute="trailing" id="h2h-0q-dI7"/>
+                                                    <constraint firstItem="bL8-s3-14K" firstAttribute="top" secondItem="f5a-A0-t3i" secondAttribute="top" id="xP0-gT-q4a"/>
+                                                </constraints>
+                                            </view>
                                         </subviews>
-                                    </view>
-                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="Fi8-GU-Tzc">
-                                        <rect key="frame" x="0.0" y="440" width="393" height="0.0"/>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                        <string key="text">Officially the Socialist Republic of Vietnam (Vietnamese: Cộng hòa Xã hội chủ nghĩa Việt Nam), is a country in Southeast Asia and the easternmost country on the Indochinese Peninsula. With an estimated 97.8 million inhabitants as of 2020, it is the 16th most populous country in the world. Vietnam shares its land borders with China to the north, and Laos and Cambodia to the west. It shares its maritime borders with Thailand through the Gulf of Thailand, and the Philippines, Indonesia and Malaysia through the South China Sea. Its capital city is Hanoi, and its most populous city is Ho Chi Minh City.</string>
-                                        <color key="textColor" systemColor="labelColor"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
-                                    </textView>
+                                    </stackView>
                                 </subviews>
-                            </stackView>
+                                <constraints>
+                                    <constraint firstItem="N5S-hX-A5f" firstAttribute="width" secondItem="Q7x-k3-lJ5" secondAttribute="width" id="5U7-a4-b9t"/>
+                                    <constraint firstItem="N5S-hX-A5f" firstAttribute="leading" secondItem="sge-T0-LMa" secondAttribute="leading" id="C7z-bY-w5g"/>
+                                    <constraint firstItem="N5S-hX-A5f" firstAttribute="trailing" secondItem="sge-T0-LMa" secondAttribute="trailing" id="g5d-2B-XnZ"/>
+                                    <constraint firstItem="N5S-hX-A5f" firstAttribute="top" secondItem="sge-T0-LMa" secondAttribute="top" id="q8z-5g-gqK"/>
+                                    <constraint firstItem="N5S-hX-A5f" firstAttribute="bottom" secondItem="sge-T0-LMa" secondAttribute="bottom" id="zT7-zZ-P0i"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="sge-T0-LMa"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="Q7x-k3-lJ5"/>
+                            </scrollView>
                         </subviews>
-                        <viewLayoutGuide key="safeArea" id="0r2-qV-Ezy"/>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="kMe-uQ-5t4" firstAttribute="leading" secondItem="P5q-il-YDl" secondAttribute="leading" id="8qP-eZ-Mhc"/>
-                            <constraint firstItem="kMe-uQ-5t4" firstAttribute="top" secondItem="0r2-qV-Ezy" secondAttribute="top" id="T16-CN-OYi"/>
-                            <constraint firstItem="kMe-uQ-5t4" firstAttribute="top" secondItem="0r2-qV-Ezy" secondAttribute="top" id="TJr-MU-9LM"/>
-                            <constraint firstAttribute="bottom" secondItem="kMe-uQ-5t4" secondAttribute="bottom" constant="250" id="eYX-Ng-auQ"/>
-                            <constraint firstItem="kMe-uQ-5t4" firstAttribute="leading" secondItem="0r2-qV-Ezy" secondAttribute="leading" id="oJu-cG-nJP"/>
-                            <constraint firstAttribute="trailing" secondItem="kMe-uQ-5t4" secondAttribute="trailing" id="s1l-WE-S1b"/>
-                            <constraint firstItem="kMe-uQ-5t4" firstAttribute="trailing" secondItem="0r2-qV-Ezy" secondAttribute="trailing" id="u2B-oM-Shh"/>
-                            <constraint firstItem="kMe-uQ-5t4" firstAttribute="top" secondItem="0r2-qV-Ezy" secondAttribute="top" id="vkM-Ky-VIB"/>
+                            <constraint firstItem="fdb-zF-7a9" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="70z-lX-V92"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="fdb-zF-7a9" secondAttribute="bottom" id="FqK-9P-qR1"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="fdb-zF-7a9" secondAttribute="trailing" id="g2b-oK-F1d"/>
+                            <constraint firstItem="fdb-zF-7a9" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="g9f-o2-vL4"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" id="crP-1q-lmw"/>
+                    <navigationItem key="navigationItem" id="h3h-pA-38r"/>
                     <connections>
-                        <outlet property="descriptionTextView" destination="Fi8-GU-Tzc" id="J5L-pe-GKy"/>
-                        <outlet property="embedMapView" destination="sRM-fQ-OSa" id="06c-Ls-qXh"/>
-                        <outlet property="imageView" destination="nFw-jC-nxh" id="QFL-e2-tw4"/>
-                        <outlet property="mainStackView" destination="kMe-uQ-5t4" id="QK9-YR-Iez"/>
-                        <outlet property="mapButton" destination="VeJ-V9-GNf" id="3gC-9Q-iKz"/>
-                        <outlet property="mapView" destination="7TR-oZ-w9T" id="QaF-CH-TBU"/>
+                        <outlet property="descriptionTextView" destination="aPa-1r-Vl9" id="W9h-F5-wVl"/>
+                        <outlet property="embedMapView" destination="f5a-A0-t3i" id="j5L-mQ-l9g"/>
+                        <outlet property="imageView" destination="T6d-K2-c9I" id="UoP-gH-t1X"/>
+                        <outlet property="mainStackView" destination="N5S-hX-A5f" id="Vf4-B8-i2f"/>
+                        <outlet property="mapButton" destination="eQ1-eW-7aE" id="C2c-nS-Bde"/>
+                        <outlet property="mapView" destination="bL8-s3-14K" id="B6d-gq-V03"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Usb-m1-FgF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
